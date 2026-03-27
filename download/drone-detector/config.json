@@ -1,0 +1,50 @@
+# Drone Detector - Конфигурация
+# Файл: config.json
+
+{
+    "detector": {
+        "scan_interval": 0.5,
+        "gain": "auto",
+        "sample_rate": 2048000,
+        "buffer_size": 262144
+    },
+    
+    "frequencies": {
+        "enabled": [
+            "433_control",
+            "868_control", 
+            "24_data"
+        ],
+        "custom": []
+    },
+    
+    "alerts": {
+        "enable_sound": false,
+        "enable_webhook": false,
+        "webhook_url": "",
+        "enable_email": false,
+        "email_recipients": []
+    },
+    
+    "web_interface": {
+        "port": 8080,
+        "host": "0.0.0.0",
+        "refresh_interval_ms": 2000
+    },
+    
+    "data_logging": {
+        "save_detections": true,
+        "log_directory": "/var/log/drone-detector",
+        "max_log_size_mb": 100,
+        "export_format": "json"
+    },
+    
+    "detection_thresholds": {
+        "433_control": 15,
+        "868_control": 15,
+        "915_control": 15,
+        "24_data": 12,
+        "58_video": 18,
+        "gps_l1": 20
+    }
+}
